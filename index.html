@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS Allowable Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 14px;
+            color: #999;
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        input[type="number"]::placeholder {
+            color: #ccc;
+        }
+
+        .results-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .result-box {
+            background: #f8f9fa;
+            padding: 18px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .result-label {
+            font-size: 12px;
+            color: #999;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .result-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+            word-break: break-all;
+        }
+
+        .validation-section {
+            margin-bottom: 25px;
+        }
+
+        .validation-box {
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .validation-box.valid {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+
+        .validation-box.invalid {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+
+        .validation-box.neutral {
+            background: #e2e3e5;
+            color: #383d41;
+            border: 2px solid #d6d8db;
+        }
+
+        .error-message {
+            color: #f5c6cb;
+            font-size: 12px;
+            margin-top: 6px;
+            display: none;
+            font-weight: 500;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        button {
+            padding: 14px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-calculate {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            grid-column: 1 / -1;
+        }
+
+        .btn-calculate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-calculate:active {
+            transform: translateY(0);
+        }
+
+        .btn-copy {
+            background: #f0f0f0;
+            color: #333;
+            border: 2px solid #e0e0e0;
+        }
+
+        .btn-copy:hover {
+            background: #e0e0e0;
+            border-color: #667eea;
+        }
+
+        .btn-reset {
+            background: #f0f0f0;
+            color: #333;
+            border: 2px solid #e0e0e0;
+        }
+
+        .btn-reset:hover {
+            background: #e0e0e0;
+            border-color: #f5c6cb;
+        }
+
+        .btn-copy.copied {
+            background: #28a745;
+            color: white;
+            border-color: #28a745;
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #667eea;
+            padding: 14px;
+            border-radius: 8px;
+            margin-top: 25px;
+            font-size: 13px;
+            color: #004085;
+            line-height: 1.6;
+        }
+
+        .info-box strong {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .result-value {
+                font-size: 20px;
+            }
+
+            .button-group {
+                grid-template-columns: 1fr;
+            }
+
+            .results-section {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <h1>💰 CS Allowable Calculator</h1>
+                <p>Hitung Minimum & Maximum Allowable Nominal</p>
+            </div>
+
+            <div class="form-group">
+                <label for="nominalInput">Nominal Value (Rp)</label>
+                <input 
+                    type="number" 
+                    id="nominalInput" 
+                    placeholder="Masukkan nominal (contoh: 150000)"
+                    min="0"
+                >
+                <div class="error-message" id="errorMessage"></div>
+            </div>
+
+            <div class="results-section">
+                <div class="result-box">
+                    <div class="result-label">Minimum Allowable</div>
+                    <div class="result-value" id="minResult">-</div>
+                </div>
+                <div class="result-box">
+                    <div class="result-label">Maximum Allowable</div>
+                    <div class="result-value" id="maxResult">-</div>
+                </div>
+            </div>
+
+            <div class="validation-section">
+                <div class="validation-box neutral" id="validationBox">
+                    Masukkan nominal untuk validasi
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-copy" id="copyBtn" onclick="copyResult()">📋 Copy Result</button>
+                <button class="btn-reset" id="resetBtn" onclick="resetCalculator()">🔄 Reset</button>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-calculate" onclick="calculateAllowable()">📊 HITUNG</button>
+            </div>
+
+            <div class="info-box">
+                <strong>📌 Ketentuan Perhitungan:</strong>
+                • Nominal < 100.000: Min = 15.000 | Max = 50% dari harga<br>
+                • Nominal ≥ 100.000: Min = 25.000 | Max = 100.000<br>
+                • Nominal = Harga: Max = 100% dari harga (sama dengan harga)
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const nominalInput = document.getElementById('nominalInput');
+        const minResult = document.getElementById('minResult');
+        const maxResult = document.getElementById('maxResult');
+        const validationBox = document.getElementById('validationBox');
+        const errorMessage = document.getElementById('errorMessage');
+        const copyBtn = document.getElementById('copyBtn');
+
+        // Allow Enter key to trigger calculation
+        nominalInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                calculateAllowable();
+            }
+        });
+
+        // Clear error message when user starts typing
+        nominalInput.addEventListener('input', () => {
+            errorMessage.classList.remove('show');
+        });
+
+        function calculateAllowable() {
+            const nominal = parseFloat(nominalInput.value);
+
+            // Validation
+            if (nominalInput.value === '' || isNaN(nominal) || nominal < 0) {
+                errorMessage.textContent = 'Silakan masukkan nominal yang valid';
+                errorMessage.classList.add('show');
+                minResult.textContent = '-';
+                maxResult.textContent = '-';
+                validationBox.textContent = 'Data tidak valid';
+                validationBox.className = 'validation-box neutral';
+                return;
+            }
+
+            errorMessage.classList.remove('show');
+
+            let minimum, maximum;
+
+            // Calculate based on rules
+            if (nominal < 100000) {
+                minimum = 15000;
+                maximum = nominal * 0.5;
+            } else if (nominal >= 100000) {
+                minimum = 25000;
+                maximum = 100000;
+            }
+
+            // Display results
+            minResult.textContent = formatCurrency(minimum);
+            maxResult.textContent = formatCurrency(maximum);
+
+            // Validation logic
+            const isValid = nominal >= minimum && nominal <= maximum;
+            
+            if (isValid) {
+                validationBox.textContent = '✅ VALID - Nominal dalam batas yang diizinkan';
+                validationBox.className = 'validation-box valid';
+            } else {
+                validationBox.textContent = '❌ DI LUAR BATAS - Nominal melebihi atau kurang dari batas';
+                validationBox.className = 'validation-box invalid';
+            }
+        }
+
+        function formatCurrency(value) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(value);
+        }
+
+        function copyResult() {
+            const nominal = nominalInput.value;
+            const min = minResult.textContent;
+            const max = maxResult.textContent;
+            const validation = validationBox.textContent;
+
+            if (nominal === '') {
+                alert('Silakan hitung terlebih dahulu');
+                return;
+            }
+
+            const resultText = `CS Allowable Calculator\n\nNominal Value: ${formatCurrency(parseFloat(nominal))}\nMinimum Allowable: ${min}\nMaximum Allowable: ${max}\n\nStatus: ${validation}`;
+
+            navigator.clipboard.writeText(resultText).then(() => {
+                copyBtn.textContent = '✅ Copied!';
+                copyBtn.classList.add('copied');
+                setTimeout(() => {
+                    copyBtn.textContent = '📋 Copy Result';
+                    copyBtn.classList.remove('copied');
+                }, 2000);
+            }).catch(() => {
+                alert('Gagal copy. Silakan coba lagi.');
+            });
+        }
+
+        function resetCalculator() {
+            nominalInput.value = '';
+            minResult.textContent = '-';
+            maxResult.textContent = '-';
+            validationBox.textContent = 'Masukkan nominal untuk validasi';
+            validationBox.className = 'validation-box neutral';
+            errorMessage.classList.remove('show');
+            nominalInput.focus();
+        }
+    </script>
+</body>
+</html>
